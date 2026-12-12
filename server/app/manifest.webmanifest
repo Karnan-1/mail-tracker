@@ -1,0 +1,24 @@
+{
+  "name": "Mail Tracker",
+  "short_name": "Mail Tracker",
+  "description": "See who opened the emails you sent.",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#191919",
+  "icons": [
+    {
+      "src": "/api/icon?s=192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/api/icon?s=512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

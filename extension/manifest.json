@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Mail Tracker · MADE by Goutham",
+  "short_name": "Mail Tracker",
+  "version": "2.0.0",
+  "description": "Open-source, privacy-first open and click tracking for Gmail. You host it yourself.",
+  "author": "Goutham Shibulal (MADE by Goutham)",
+  "homepage_url": "https://github.com/Karnan-1/mail-tracker",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["storage", "alarms", "notifications", "sidePanel", "declarativeNetRequest", "identity"],
+  "host_permissions": ["https://mail.google.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Mail Tracker", "default_popup": "popup.html", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "side_panel": { "default_path": "panel.html" },
+  "options_page": "setup.html",
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

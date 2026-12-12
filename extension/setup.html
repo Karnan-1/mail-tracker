@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Set up Mail Tracker</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { padding: 40px 20px; }
+    main { max-width: 520px; margin: 0 auto; }
+    h1 { font-size: 24px; margin: 14px 0 4px; }
+    h2 { font-size: 15px; margin: 0 0 4px; }
+    .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 16px; }
+    .card p { margin: 0 0 10px; }
+    ol { margin: 0 0 10px; padding-left: 20px; color: var(--muted); }
+    .done { color: var(--green); font-weight: 600; }
+    input[type=text] { font-size: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 44px; height: 44px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><img src="icons/128.png" alt=""><div><h1>Set up Mail Tracker</h1><div class="muted">by MADE by Goutham · open source</div></div></div>
+
+    <div class="card">
+      <h2>1. Connect your server</h2>
+      <p class="muted">Mail Tracker runs on your own free Supabase and Vercel accounts, so your data stays yours. Haven't set that up yet? Follow the steps in the <a href="https://github.com/Karnan-1/mail-tracker#set-it-up" target="_blank">README</a> (about 15 minutes).</p>
+      <input type="text" id="server" placeholder="https://your-project.vercel.app" autocomplete="off" spellcheck="false">
+      <div class="row" style="margin-top:8px"><button class="primary" id="save">Connect</button><span id="serverMsg" class="small"></span></div>
+    </div>
+
+    <div class="card" id="signin" style="display:none">
+      <h2>2. Choose how you sign in</h2>
+      <p class="muted">A private key was created for you on this computer. It works straight away. Keep a copy (Open panel → Settings → Copy key) so you never lose your history.</p>
+      <div id="googleBox" style="display:none">
+        <p class="muted">Or sign in with your Google account instead. It's safer if you use several computers, and nothing to copy. Mail Tracker only sees your name and email address, never your inbox.</p>
+        <div class="row"><button id="google">Sign in with Google</button><span id="googleMsg" class="small"></span></div>
+      </div>
+      <details style="margin-top:12px"><summary class="small muted">Setting up Google sign-in on your server?</summary>
+        <div class="small muted" style="margin-top:6px">Add this address under Supabase → Authentication → URL Configuration → Redirect URLs:</div>
+        <code id="redirectUrl"></code>
+      </details>
+    </div>
+
+    <div class="card" id="next" style="display:none">
+      <h2>3. You're ready</h2>
+      <ol>
+        <li>Reload your Gmail tab.</li>
+        <li>Click Compose. A green "Track on" button sits next to Send.</li>
+        <li>Send yourself a test to another address and open it there.</li>
+      </ol>
+      <p class="muted small">Privacy settings (location, auto-delete) live in Open panel → Settings.</p>
+    </div>
+
+    <p class="muted small" style="margin-top:24px;text-align:center">
+      Free and open source (MIT). If it helps you, <a href="https://buymeacoffee.com/madebygoutham" target="_blank">buy me a coffee</a>.
+    </p>
+  </main>
+  <script src="ui.js"></script>
+  <script src="setup.js"></script>
+</body>
+</html>

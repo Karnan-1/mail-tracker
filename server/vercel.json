@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    { "source": "/p/:id", "destination": "/api/pixel?id=:id" },
+    { "source": "/c/:id/:idx", "destination": "/api/click?id=:id&idx=:idx" },
+    { "source": "/", "destination": "/api/health" }
+  ],
+  "redirects": [
+    { "source": "/app", "destination": "/app/", "permanent": true },
+    { "source": "/optout", "destination": "/optout/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/app/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Service-Worker-Allowed", "value": "/app/" }] },
+    { "source": "/(app|optout)/(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex" },
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+    ] }
+  ]
+}

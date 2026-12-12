@@ -1,0 +1,18 @@
+.mt-cell { padding-left: 8px; vertical-align: middle; }
+.mt-toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; margin-left: 8px;
+  border-radius: 14px; border: 1px solid #c4c7c5; color: #444746; background: transparent;
+  font: 500 13px/1 "Google Sans", Roboto, Arial, sans-serif; cursor: pointer; user-select: none; white-space: nowrap;
+}
+.mt-toggle:hover { background: rgba(68, 71, 70, .08); }
+.mt-toggle .mt-dot, .mt-chip .mt-dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa0a6; flex: none; }
+.mt-toggle.mt-on { border-color: #34a853; color: #137333; background: #e6f4ea; }
+.mt-toggle.mt-on .mt-dot { background: #34a853; }
+.mt-tick { display: inline-block; min-width: 14px; margin-right: 6px; font: 700 12px/1 Arial, sans-serif; letter-spacing: -3px; color: #9aa0a6; }
+.mt-tick.mt-one, .mt-tick.mt-many { color: #1e8e3e; }
+.mt-chip {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 4px 10px; border-radius: 12px;
+  background: #f1f3f4; color: #444746; font: 500 12px/1.4 "Google Sans", Roboto, Arial, sans-serif;
+}
+.mt-chip.mt-chip-open { background: #e6f4ea; color: #137333; }
+.mt-chip.mt-chip-open .mt-dot { background: #34a853; }
