@@ -11,6 +11,14 @@ async function getState() {
     s.key = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
     await chrome.storage.local.set({ key: s.key });
   }
+  if (!s.server) {
+    // Optional pre-configuration for tailored builds: extension/config.json { "server": "https://..." }
+    try {
+      const cfg = await (await fetch(chrome.runtime.getURL('config.json'))).json();
+      const server = cleanServer(cfg.server);
+      if (server) { s.server = server; await chrome.storage.local.set({ server }); syncSelfOpenRule(server); }
+    } catch { /* no config.json: the setup page asks for the address */ }
+  }
   s.auth = s.auth || 'key'; // 'key' | 'google'
   s.settings = { ...DEFAULTS, ...(s.settings || {}) };
   s.pending = s.pending || [];

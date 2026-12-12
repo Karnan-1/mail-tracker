@@ -110,6 +110,8 @@ You need a Google Chrome browser and three free accounts: [GitHub](https://githu
 
 <img src="docs/images/setup.png" alt="Extension setup page" width="520">
 
+**Making a tailored version for your team?** Add a file `extension/config.json` containing `{ "server": "https://your-address.vercel.app" }` before you share the folder. The extension then connects automatically, with no setup step.
+
 **Test it:** send yourself an email at another address and open it there, ideally on your phone. Within a minute you get an alert and a green tick.
 
 ## Phone and iPad
